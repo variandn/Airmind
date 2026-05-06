@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air-Health AI | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <nav class="glass">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="accent">AirMind</span> <small class="mono">v1.0</small>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Dashboard</a>
+                <a href="history.html">History</a>
+                <a href="profile.html">Profile</a>
+                <button onclick="api.logout()" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Top Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card glass">
+                <p class="label">PM2.5 Level</p>
+                <h3 id="pm25-val" class="mono">--.-</h3>
+                <div class="status-bar"><div id="pm25-bar" class="fill"></div></div>
+            </div>
+            <div class="metric-card glass">
+                <p class="label">CO2 Concentration</p>
+                <h3 id="co2-val" class="mono">---</h3>
+                <div class="status-bar"><div id="co2-bar" class="fill"></div></div>
+            </div>
+            <div class="metric-card glass">
+                <p class="label">Humidity</p>
+                <h3 id="hum-val" class="mono">--%</h3>
+                <div class="status-bar"><div id="hum-bar" class="fill"></div></div>
+            </div>
+            <div class="metric-card glass">
+                <p class="label">AI Health Score</p>
+                <h3 id="health-score" class="mono accent">--</h3>
+                <p id="health-status" class="mono-small">Calculating...</p>
+            </div>
+        </div>
+
+        <!-- Middle Section -->
+        <div class="main-grid">
+            <!-- AI Forecast Chart -->
+            <div class="chart-panel glass">
+                <div class="panel-header">
+                    <h4>AI 30m Forecast (PM2.5)</h4>
+                    <span class="badge">LSTM Active</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="forecastChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Health Recommendation -->
+            <div class="rec-panel glass">
+                <h4>Health Insights</h4>
+                <div id="recommendation-content" class="mt-4">
+                    <p class="text-muted">Analyzing environmental patterns...</p>
+                </div>
+                <div class="impact-stats mt-4">
+                    <div class="impact-item">
+                        <span>PM2.5 Impact</span>
+                        <span id="pm25-impact" class="danger">0%</span>
+                    </div>
+                    <div class="impact-item">
+                        <span>CO2 Impact</span>
+                        <span id="co2-impact" class="warning">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Sync -->
+        <div class="sync-panel mt-4 glass">
+            <div class="sync-info">
+                <p class="label">Online Dataset Sync</p>
+                <p class="mono-small">Location: <span id="sync-location">Kampala, UG</span></p>
+            </div>
+            <button class="btn btn-small" onclick="syncData()">Sync Now</button>
+        </div>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="alert-toast" class="glass alert-toast" style="display: none;">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-content">
+            <h5 id="alert-title">AI WARNING</h5>
+            <p id="alert-msg">Prediction: High PM2.5 in 15 mins.</p>
+        </div>
+        <button onclick="this.parentElement.style.display='none'">×</button>
+    </div>
+
+    <!-- AI Chatbot Widget -->
+    <div id="chat-widget" class="glass chat-widget">
+        <div class="chat-header" onclick="toggleChat()">
+            <span>Health AI Assistant</span>
+            <span id="chat-toggle-icon">▲</span>
+        </div>
+        <div id="chat-body" class="chat-body" style="display: none;">
+            <div id="chat-messages" class="chat-messages">
+                <div class="msg bot">Hello! I'm your Health AI. Ask me anything about your current air quality.</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input-field" placeholder="Ask about health concerns...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

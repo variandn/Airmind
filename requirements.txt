@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+motor
+pydantic
+email-validator
+pydantic-settings
+python-multipart
+python-jose[cryptography]
+passlib[bcrypt]
+pandas
+numpy
+scikit-learn
+tensorflow
+python-dotenv
+httpx
+google-generativeai

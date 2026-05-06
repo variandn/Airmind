@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air-Health AI | Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .profile-card { max-width: 600px; margin: 40px auto; padding: 40px; text-align: center; }
+        .avatar { width: 100px; height: 100px; background: var(--accent); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #000; font-weight: 700; }
+        .info-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--border); }
+        .info-label { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <nav class="glass">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="accent">AirMind</span> <small class="mono">Profile</small>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="history.html">History</a>
+                <a href="#" class="active">Profile</a>
+                <button onclick="api.logout()" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="profile-card glass">
+            <div id="user-avatar" class="avatar">U</div>
+            <h2 id="display-username">Loading...</h2>
+            <p id="display-email" class="text-muted">Fetching details...</p>
+
+            <div class="mt-4">
+                <div class="info-row">
+                    <span class="info-label">Account Status</span>
+                    <span class="accent">Verified</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Security</span>
+                    <span>JWT-Enabled</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Member Since</span>
+                    <span id="created-at" class="mono-small">--</span>
+                </div>
+            </div>
+
+            <button class="btn mt-4" onclick="api.logout()">Terminate Session</button>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
